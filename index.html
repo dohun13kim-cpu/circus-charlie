@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circus Charlie - Lion Taming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FF6B9D 0%, #C44569 100%);
+            font-family: 'Arial Black', Arial, sans-serif;
+        }
+
+        .game-container {
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 5px solid #FFD700;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            color: #FF6B6B;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-size: 28px;
+        }
+
+        .info {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #FFE66D 0%, #95E1D3 100%);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .info div {
+            flex: 1;
+            color: #333;
+        }
+
+        #gameCanvas {
+            border: 5px solid #333;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 50%, #90EE90 100%);
+            display: block;
+            margin: 0 auto;
+            cursor: pointer;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+            image-rendering: crisp-edges;
+        }
+
+        .controls {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+            background: #F0F0F0;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .game-over {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.95);
+            color: #FFD700;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+            z-index: 1000;
+            min-width: 350px;
+            border: 5px solid #FFD700;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+        }
+
+        .game-over h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #FFD700;
+        }
+
+        .game-over p {
+            font-size: 20px;
+            margin: 15px 0;
+            color: white;
+        }
+
+        .game-over button {
+            margin-top: 25px;
+            padding: 12px 40px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #FF6B6B 0%, #C44569 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .game-over button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🎪 Circus Charlie - Lion Taming 🦁</h1>
+        <div class="info">
+            <div>🎯 Score: <span id="score">0</span></div>
+            <div>⏱️ Time: <span id="time">120</span>s</div>
+            <div>⭐ Level: <span id="level">1</span></div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+        <div class="controls">
+            <p>⬅️ ➡️ 화살표 키로 이동 | 🚀 스페이스 바 또는 마우스 클릭으로 점프</p>
+        </div>
+    </div>
+
+    <div class="game-over" id="gameOver">
+        <h2 id="gameOverTitle">🎪 Game Over! 🎪</h2>
+        <p>최종 점수: <span id="finalScore">0</span></p>
+        <p>레벨: <span id="finalLevel">1</span></p>
+        <button onclick="location.reload()">다시 플레이</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
